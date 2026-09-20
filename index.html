@@ -1,0 +1,133 @@
+<!--
+  核心职责：平台页面骨架，按固定顺序加载 JS 模块。
+  布局为“顶栏 + 场景/算法侧栏 + 画布舞台 + 运行统计面板”，脚本顺序即依赖顺序。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- ===== 文档头：字符集与样式表 ===== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能优化算法可视化平台</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- ===== 页面主体 ===== -->
+<body>
+  <!-- ===== 顶栏：品牌、场景切换与运行状态 ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">◇</div>
+      <div class="brand-text">
+        <h1>智能优化算法可视化平台</h1>
+        <p id="scenarioDesc">连续函数优化 · 多算法迭代演示</p>
+      </div>
+    </div>
+    <nav class="scenario-tabs" id="scenarioTabs" aria-label="问题场景切换"></nav>
+    <div class="status-pill" id="statusPill">已就绪</div>
+  </header>
+
+  <!-- ===== 工作区：侧栏、画布舞台与统计面板 ===== -->
+  <main class="workspace">
+    <!-- 左侧：场景参数与算法参数 -->
+    <aside class="panel sidebar" id="sidebar">
+      <section class="panel-section scenario-section" id="scenarioSection">
+        <div class="section-heading">
+          <span class="heading-index">S</span>
+          <h2>场景参数</h2>
+        </div>
+        <div id="scenarioParams" class="param-stack"></div>
+      </section>
+
+      <div class="splitter" id="scenarioSplitter" title="拖动调整高度"></div>
+
+      <section class="panel-section algo-section" id="algoSection">
+        <div class="section-heading">
+          <span class="heading-index">A</span>
+          <h2>算法引擎</h2>
+        </div>
+        <div id="algoTabs" class="algo-tabs" role="tablist"></div>
+        <div id="algoParams" class="param-stack"></div>
+      </section>
+    </aside>
+
+    <!-- 中间：画布与播放条 -->
+    <section class="stage">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="mainCanvas"></canvas>
+        <div class="canvas-overlay">
+          <span id="overlayScenario"></span>
+          <span id="overlayAlgo"></span>
+        </div>
+        <button id="resetViewBtn" class="view-reset-btn" type="button">默认视角</button>
+      </div>
+      <div class="playback-bar">
+        <div class="transport">
+          <button id="playBtn" class="icon-btn primary" title="开始 / 暂停">▶</button>
+          <button id="stepBtn" class="icon-btn" title="单步执行">›</button>
+          <button id="resetBtn" class="icon-btn" title="重置">⟲</button>
+        </div>
+        <div class="speed-control">
+          <span class="speed-label">倍速</span>
+          <input type="range" id="speedRange" min="1" max="200" value="30">
+          <span id="speedVal" class="speed-value">3.0×</span>
+        </div>
+        <div class="run-info" id="runInfo">迭代 0 · 最优 --</div>
+        <button id="exportBtn" class="text-btn" title="导出当前画布">导出 PNG</button>
+      </div>
+    </section>
+
+    <!-- 右侧：运行状态与收敛曲线 -->
+    <aside class="panel stats-panel">
+      <section class="panel-section stats-section">
+        <div class="section-heading">
+          <span class="heading-index">R</span>
+          <h2>运行状态</h2>
+        </div>
+        <div id="statsGrid" class="stats-grid"></div>
+      </section>
+
+      <div class="splitter splitter-static" id="statsSplitter"></div>
+
+      <section class="panel-section chart-section">
+        <div class="section-heading">
+          <span class="heading-index">C</span>
+          <h2>收敛曲线</h2>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="chartCanvas"></canvas>
+        </div>
+        <div class="chart-meta" id="chartMeta">等待运行...</div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ===== 脚本加载：按依赖顺序排列，main.js 最后执行 ===== -->
+  <script src="js/utils/mathUtils.js"></script>
+  <script src="js/utils/expression.js"></script>
+  <script src="js/utils/formulaUtils.js"></script>
+  <script src="js/utils/colorUtils.js"></script>
+  <script src="js/utils/domUtils.js"></script>
+  <script src="js/core/registry.js"></script>
+  <script src="js/core/stateManager.js"></script>
+  <script src="js/core/scheduler.js"></script>
+  <script src="js/algorithms/base.js"></script>
+  <script src="js/algorithms/PSO.js"></script>
+  <script src="js/algorithms/GA.js"></script>
+  <script src="js/algorithms/SA.js"></script>
+  <script src="js/algorithms/ACO.js"></script>
+  <script src="js/algorithms/TS.js"></script>
+  <script src="js/problems/testFunctions.js"></script>
+  <script src="js/problems/tspInstances.js"></script>
+  <script src="js/problems/knapsackData.js"></script>
+  <script src="js/problems/continuousScenario.js"></script>
+  <script src="js/problems/tspScenario.js"></script>
+  <script src="js/problems/knapsackScenario.js"></script>
+  <script src="js/renderers/common.js"></script>
+  <script src="js/renderers/contour.js"></script>
+  <script src="js/renderers/tsp.js"></script>
+  <script src="js/renderers/knapsack.js"></script>
+  <script src="js/renderers/chart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

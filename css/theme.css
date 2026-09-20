@@ -1,0 +1,21 @@
+/*
+ * 核心职责：全局主题变量。
+ * 颜色、边框、文字与字体集中定义，供 style.css 与画布渲染统一引用。
+ */
+/* ===== 主题变量 ===== */
+:root {
+  --bg: #0b1220;
+  --panel: #101a2c;
+  --panel-2: #0d1626;
+  --border: #20314b;
+  --border-soft: #182741;
+  --text: #dce8f7;
+  --text-dim: #8ba0bd;
+  --accent: #36d6e7;
+  --accent-2: #ffc24b;
+  --accent-3: #ff7b9c;
+  --ok: #3ddc97;
+  --warn: #ffd166;
+  --danger: #ff6b6b;
+  --mono: "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
+}
